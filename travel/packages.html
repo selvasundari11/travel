@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wanderwise</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+<style>
+    .packages-container {
+      padding: 40px 20px;
+      font-family: Arial, sans-serif;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+  
+    .section-title {
+      text-align: center;
+      font-size: 28px;
+      margin-bottom: 30px;
+      color: #333;
+    }
+  
+    .packages-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+      gap: 25px;
+    }
+  
+    .package-card {
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      background: #ff2a00; /* Primary red color from image */
+      color: white;
+    }
+  
+    .card-image {
+      height: 200px;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+      background-color: #ddd; /* fallback */
+    }
+  
+    .heart-icon {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      font-size: 20px;
+      cursor: pointer;
+    }
+  
+    .card-content {
+      display: flex;
+      padding: 20px;
+      gap: 15px;
+    }
+  
+    .card-left {
+      flex: 1;
+      border-right: 1px solid rgba(255,255,255,0.3);
+      padding-right: 15px;
+    }
+  
+    .card-left h3 {
+      margin-top: 0;
+      font-size: 1.2rem;
+    }
+  
+    .price {
+      font-weight: bold;
+      font-size: 1.1rem;
+      margin: 10px 0;
+    }
+  
+    .book-btn {
+      background: white;
+      color: #333;
+      border: none;
+      padding: 8px 20px;
+      border-radius: 5px;
+      font-weight: bold;
+      cursor: pointer;
+      width: 100%;
+    }
+  
+    .card-right {
+      flex: 2;
+    }
+  
+    .card-right h4 {
+      margin-top: 0;
+      font-size: 1rem;
+    }
+  
+    .card-right p {
+      font-size: 0.85rem;
+      line-height: 1.4;
+      opacity: 0.9;
+    }
+  
+    /* Responsive adjustments for mobile */
+    @media (max-width: 600px) {
+      .packages-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .card-content {
+        flex-direction: column;
+      }
+  
+      .card-left {
+        border-right: none;
+        border-bottom: 1px solid rgba(255,255,255,0.3);
+        padding-right: 0;
+        padding-bottom: 15px;
+      }
+  
+      .package-card {
+          max-width: 400px;
+          margin: 0 auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="header-container">
+            <div class="logo">
+                <img src="images/fe1f9b66-9b44-4ab0-94b5-0d2bf5148224-removebg-preview 1.png" alt="Logo">
+                <span>Wanderwise</span>
+            </div>
+
+            <div class="search-box">
+                <input type="text" placeholder="Search Destinations">
+                <button class="search-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+            </div>
+
+            <div class="user-actions">
+                <div class="profile-container">
+                    <img src="images/Photo by Joey Nicotra.png" class="profile-pic" alt="User" onclick="toggleDropdown()">
+                  
+                    <div id="myDropdown" class="dropdown-menu">
+                      <div class="dropdown-header">
+                        <h3>My Accounts</h3>
+                      </div>
+                      <ul class="dropdown-list">
+                        <li><a href="account.html">Personal Information <span>➔</span></a></li>
+                        <li><a href="bookings.html">My Booking <span>➔</span></a></li>
+                        <li><a href="password.html">Password Manager <span>➔</span></a></li>
+                        <li><a href="logout.html">Logout <span>➔</span></a></li>
+                      </ul>
+                    </div>
+                  </div>
+                  <a href="heart.html">
+                    <i class="fa-regular fa-heart" style="cursor: pointer; font-size: 1.5em; color: #e74c3c;"></i>
+                  </a>
+                  
+                  <a href="addtocart.html">
+                    <i class="fa-solid fa-cart-shopping" style="cursor: pointer; font-size: 1.5em; color: #28a745;"></i>
+                  </a>
+                  
+                <i class="fa-regular fa-bell"></i>
+            </div>
+            
+            <div class="mobile-toggle" onclick="toggleMenu()">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </div>
+
+        <nav class="nav-menu" id="navMenu">
+            <a href="index.html">Home</a>
+            <a href="destination.html" class="active">Destinations</a>
+            <a href="categories.html">Categories</a>
+            <a href="packages.html">Packages</a>
+            <a href="blogs.html">Blogs</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+  <section class="hero">
+    <img src="images/unsplash_sDKowirOZUk.png" 
+         alt="Beach Background" 
+         class="hero-img">
+
+    <div class="hero-content">
+        <h1>Book Your Slots <br> <span>Advvanced Packages</span></h1>
+    </div>
+</section>
+  <section class="packages-container">
+    <h2 class="section-title">Advance Packages</h2>
+    
+    <div class="packages-grid">
+      <div class="package-card">
+        <div class="card-image" style="background-image: url('images/ChatGPT\ Image\ Aug\ 1\,\ 2025\,\ 10_44_57\ AM\ 37.png');">
+          <span class="heart-icon">❤️</span>
+        </div>
+        <div class="card-content">
+          <div class="card-left">
+            <h3>Adventure package</h3>
+            <p>6 Days / 5 Nights</p>
+            <p class="price">$1200</p>
+            <button class="book-btn">Book now</button>
+          </div>
+          <div class="card-right">
+            <h4>Thrill Seekers & Nature Explorers</h4>
+            <p>Dive into the wild with our curated adventure packages that combine adrenaline-pumping activities with breathtaking landscapes.</p>
+          </div>
+        </div>
+      </div>
+  
+      <div class="package-card">
+        <div class="card-image" style="background-image: url('images/ChatGPT\ Image\ Aug\ 1\,\ 2025\,\ 10_44_57\ AM\ 38.png');">
+          <span class="heart-icon">❤️</span>
+        </div>
+        <div class="card-content">
+          <div class="card-left">
+            <h3>Honeymoon package</h3>
+            <p>6 Days / 5 Nights</p>
+            <p class="price">$1200</p>
+            <button class="book-btn">Book now</button>
+          </div>
+          <div class="card-right">
+            <h4>Romantic Escapes: Just the Two of You</h4>
+            <p>Celebrate your love with dreamy destinations and intimate experiences. Our packages are handpicked to deliver privacy and luxury.</p>
+          </div>
+        </div>
+      </div>
+  
+      <div class="package-card">
+        <div class="card-image" style="background-image: url('images/ChatGPT\ Image\ Aug\ 1\,\ 2025\,\ 10_44_57\ AM\ 39.png');">
+          <span class="heart-icon">❤️</span>
+        </div>
+        <div class="card-content">
+          <div class="card-left">
+            <h3>Family package</h3>
+            <p>6 Days / 5 Nights</p>
+            <p class="price">$1200</p>
+            <button class="book-btn">Book now</button>
+          </div>
+          <div class="card-right">
+            <h4>Unforgettable Moments for the Whole Family</h4>
+            <p>Create lifelong memories with family-friendly travel packages designed to entertain all age groups and provide comfort.</p>
+          </div>
+        </div>
+      </div>
+  
+      <div class="package-card">
+        <div class="card-image" style="background-image: url('images/ChatGPT\ Image\ Aug\ 1\,\ 2025\,\ 10_44_57\ AM\ 40.png');">
+          <span class="heart-icon">❤️</span>
+        </div>
+        <div class="card-content">
+          <div class="card-left">
+            <h3>Solo package</h3>
+            <p>6 Days / 5 Nights</p>
+            <p class="price">$1200</p>
+            <button class="book-btn">Book now</button>
+          </div>
+          <div class="card-right">
+            <h4>Freedom to Explore, Your Way</h4>
+            <p>Discover the world on your own terms with our specially curated solo travel packages for safety, flexibility, and discovery.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- Footer -->
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-content">
+      <!-- Logo & About -->
+      <div class="footer-section">
+        <div class="footer-logo">
+          <img src="images/fe1f9b66-9b44-4ab0-94b5-0d2bf5148224-removebg-preview 1.png" alt="WanderWise" class="logo-img">
+         
+        </div>
+        <p>WanderWise</p>
+      </div>
+      
+      <!-- Quick Links -->
+      <div class="footer-section">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Packages</a></li>
+          <li><a href="#">Beach</a></li>
+          <li><a href="#">City Tours</a></li>
+        </ul>
+      </div>
+      
+      <!-- Success Works -->
+      <div class="footer-section">
+        <h4>Success Works</h4>
+        <ul>
+          <li><a href="#">Vacations</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Family Tours</a></li>
+        </ul>
+      </div>
+      
+      <!-- Contact -->
+      <div class="footer-section contact-section">
+        <h4>Contact Us</h4>
+        <p>+91 768 678 9012</p>
+        <p>Chennai, Tamil Nadu</p>
+
+
+</div>
+    </div>
+    
+    <div class="footer-bottom">
+      <p>&copy; 2022 WanderWise. All rights reserved. | Terms & Conditions | Privacy Policy</p>
+    </div>
+  </div>
+</footer>
+
+  <script>
+      function toggleMenu() {
+          document.getElementById('navMenu').classList.toggle('show');
+      }
+      function toggleDropdown() {
+          document.getElementById("myDropdown").classList.toggle("show");
+        }
+      
+        // Close the dropdown if the user clicks anywhere outside of it
+        window.onclick = function(event) {
+          if (!event.target.matches('.profile-pic')) {
+            var dropdowns = document.getElementsByClassName("dropdown-menu");
+            for (var i = 0; i < dropdowns.length; i++) {
+              var openDropdown = dropdowns[i];
+              if (openDropdown.classList.contains('show')) {
+                openDropdown.classList.remove('show');
+              }
+            }
+          }
+        }
+  </script>
+</body>
+</html>

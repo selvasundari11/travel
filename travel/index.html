@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wanderwise - Explore the World</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+  <!-- Header / Navbar -->
+  <header>
+    <div class="logo"> 
+      <img src="images/fe1f9b66-9b44-4ab0-94b5-0d2bf5148224-removebg-preview 1.png" alt="Wanderwise Logo">
+      <h1>Wanderwise</h1>
+    </div>
+    <div class="search-bar">
+      <input type="text" placeholder="Search Destinations">
+      <button type="button"><i class="fas fa-search"></i></button>
+    </div>
+    <nav>
+      <div id="logged-out-view">
+        <button class="register-btn" id="openModal">Register</button>
+      </div>
+    
+      <div id="logged-in-view" class="hidden">
+        <div class="nav-icons">
+          <!-- <img src="images/Photo by Joey Nicotra.png" class="profile-img" alt="Profile">
+          <i class="fas fa-heart"></i>
+          <i class="fas fa-shopping-cart"></i>
+          <i class="fas fa-bell"></i> -->
+          <img src="images/Photo by Joey Nicotra.png" class="profile-pic" alt="User" onclick="toggleDropdown()">
+                  
+          <div id="myDropdown" class="dropdown-menu">
+            <div class="dropdown-header">
+              <h3>My Accounts</h3>
+            </div>
+            <ul class="dropdown-list">
+              <li><a href="account.html">Personal Information <span>➔</span></a></li>
+              <li><a href="bookings.html">My Booking <span>➔</span></a></li>
+              <li><a href="password.html">Password Manager <span>➔</span></a></li>
+              <li><a href="logout.html">Logout <span>➔</span></a></li>
+            </ul>
+          </div>
+        </div>
+        <a href="heart.html">
+          <i class="fa-regular fa-heart" style="cursor: pointer; font-size: 1.5em; color: #e74c3c;"></i>
+        </a>
+        
+        <a href="addtocart.html">
+          <i class="fa-solid fa-cart-shopping" style="cursor: pointer; font-size: 1.5em; color: #28a745;"></i>
+        </a>
+        
+      <i class="fa-regular fa-bell"></i>
+        
+        </div>
+      </div>
+    </nav>
+
+    <div id="modalContainer" class="modal-overlay">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2>Register Free !</h2>
+          <span class="close-btn" id="closeModal">&times;</span>
+        </div>
+    
+        <div class="modal-body">
+          <input type="email" placeholder="Enter your e-mail">
+          <input type="password" placeholder="Password">
+          
+          <div class="login-row">
+            <button class="login-submit">Login</button>
+            <a href="#" class="forgot-pass">Forget your password?</a>
+          </div>
+    
+          <div class="divider">
+            <span>Sign Up Using</span>
+          </div>
+    
+          <div class="social-icons">
+            <div class="icon-box"><img src="https://cdn-icons-png.flaticon.com/512/2991/2991148.png" width="20"></div>
+            <div class="icon-box"><img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" width="20"></div>
+            <div class="icon-box"><img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" width="20"></div>
+            <div class="icon-box"><img src="https://cdn-icons-png.flaticon.com/512/733/733579.png" width="20"></div>
+          </div>
+    
+          <p class="footer-text">Don't have an account? <a href="#">Create New Account</a></p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navigation -->
+  <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="destination.html">Destinations</a></li>
+      <li><a href="categories.html">Categories</a></li>
+      <li><a href="packages.html">Packages</a></li>
+      <li><a href="blogs.html">Blogs</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero Section -->
+<section class="hero">
+    <div class="hero-bg">
+      <img src="images/d22bcbce-943b-4b45-a7ab-3c9c6037d94d 2.png" 
+           alt="Explore the World Background" 
+           id="hero-image">
+    </div>
+    <div class="hero-content">
+      <h2>Explore the World<br><span>Your Way</span></h2>
+      <p>Find unforgettable trips, adventures, and escapes around the globe.</p>
+      <div class="hero-buttons">
+        <button class="btn-primary">Plan Your Trip</button>
+        <button class="btn-secondary">Enquiry</button>
+      </div>
+    </div>
+  </section>
+  <!-- About Us Section -->
+<section class="about-section">
+  <div class="about-image">
+    <img src="images/ChatGPT Image Aug 1, 2025, 10_33_53 AM 1.png" alt="About WanderWise">
+  </div>
+  <div class="about-content">
+    <h2>ABOUT US</h2>
+    <p>
+      At <strong>WanderWise</strong>, we believe that travel is more than just reaching a destination—it's about experiencing the journey, creating lasting memories, and discovering new perspectives.
+    </p>
+    <p>
+      Founded by passionate explorers and travel experts, WanderWise was built to simplify the way you plan, book, and enjoy your trips. Whether you're dreaming of a serene beachfront, an adrenaline-pumping adventure, or a culturally rich escape, our platform connects you with handpicked experiences tailored to your interests.
+    </p>
+  </div>
+</section>
+
+<!-- Popular Destinations Section -->
+<section class="popular-destinations">
+  <h2>Popular destinations</h2>
+  <div class="destinations-grid">
+    <div class="destination">
+      <img src="images/ChatGPT Image Aug 1, 2025, 10_44_57 AM 1.png" alt="Paris">
+      <p>Paris</p>
+    </div>
+    <div class="destination">
+      <img src="images/ChatGPT Image Aug 1, 2025, 10_59_40 AM 1.png" alt="Bali">
+      <p>Bali</p>
+    </div>
+    <div class="destination">
+      <img src="images/ChatGPT Image Aug 1, 2025, 10_44_57 AM 2.png" alt="Cape Town">
+      <p>Cape Town</p>
+    </div>
+    <div class="destination">
+      <img src="images/ChatGPT Image Aug 1, 2025, 10_44_57 AM 3.png" alt="Rome">
+      <p>Rome</p>
+    </div>
+    <div class="destination">
+      <img src="images/ChatGPT Image Aug 1, 2025, 10_44_57 AM 4.png" alt="California">
+      <p>California</p>
+    </div>
+  </div>
+</section>
+
+<!-- Exclusive Packages Section -->
+<section class="exclusive-packages">
+  <h2>Exclusive Packages</h2>
+  <div class="packages-grid">
+    <div class="package">
+      <img src="images/ChatGPT Image Aug 1, 2025, 10_44_57 AM 5.png" alt="Paris Package">
+      <div class="package-info">
+        <h3>Paris</h3>
+        <p>6 Days / 5 Nights</p>
+        <p>$2,200</p>
+        <button>Book now</button>
+      </div>
+    </div>
+
+    <div class="package">
+      <img src="images/ChatGPT Image Aug 1, 2025, 10_59_40 AM 2.png" alt="Bali Package">
+      <div class="package-info">
+        <h3>Bali</h3>
+        <p>5 Days / 5 Nights</p>
+        <p>$1,800</p>
+        <button>Book now</button>
+      </div>
+    </div>
+
+    <div class="package">
+      <img src="images/ChatGPT Image Aug 1, 2025, 10_44_57 AM 20.png" alt="Cape Town Package">
+      <div class="package-info">
+        <h3>Cape Town</h3>
+        <p>7 Days / 5 Nights</p>
+        <p>$2,500</p>
+        <button>Book now</button>
+      </div>
+    </div>
+
+    <div class="package">
+      <img src="images/ChatGPT Image Aug 1, 2025, 10_44_57 AM 33.png" alt="Rome Package">
+      <div class="package-info">
+        <h3>Rome</h3>
+        <p>6 Days / 5 Nights</p>
+        <p>$2,100</p>
+        <button>Book now</button>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- Testimonials Section -->
+<section class="testimonials-section">
+  <div class="testimonials-container">
+    <h2>What Say Our Clients</h2>
+    <div class="testimonials-grid">
+      <div class="testimonial">
+        <div class="testimonial-content">
+          <img src="images/Photo by Olena Sergienko.png" alt="Emily R." class="avatar">
+          <p>"This agency provides unforgettable travel experiences. Highly recommend their services!"</p>
+          <h4>Emily R.</h4>
+          <div class="stars">★★★★★</div>
+        </div>
+      </div>
+      
+      <div class="testimonial">
+        <div class="testimonial-content">
+          <img src="images/Photo by Justin Chen.png" alt="David W." class="avatar">
+          <p>"Outstanding service and excellent travel arrangements. Exceeded all expectations!"</p>
+          <h4>David W.</h4>
+          <div class="stars">★★★★★</div>
+        </div>
+      </div>
+      
+      <div class="testimonial">
+        <div class="testimonial-content">
+          <img src="images/Photo by Jim Flores.png" alt="Andrea S." class="avatar">
+          <p>"Unforgettable service and amazing destinations. Perfect travel partner!"</p>
+          <h4>Andrea S.</h4>
+          <div class="stars">★★★★★</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-content">
+      <!-- Logo & About -->
+      <div class="footer-section">
+        <div class="footer-logo">
+          <img src="images/fe1f9b66-9b44-4ab0-94b5-0d2bf5148224-removebg-preview 1.png" alt="WanderWise" class="logo-img">
+         
+        </div>
+        <p>WanderWise</p>
+      </div>
+      
+      <!-- Quick Links -->
+      <div class="footer-section">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Packages</a></li>
+          <li><a href="#">Beach</a></li>
+          <li><a href="#">City Tours</a></li>
+        </ul>
+      </div>
+      
+      <!-- Success Works -->
+      <div class="footer-section">
+        <h4>Success Works</h4>
+        <ul>
+          <li><a href="#">Vacations</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Family Tours</a></li>
+        </ul>
+      </div>
+      
+      <!-- Contact -->
+      <div class="footer-section contact-section">
+        <h4>Contact Us</h4>
+        <p>+91 768 678 9012</p>
+        <p>Chennai, Tamil Nadu</p>
+
+
+</div>
+    </div>
+    
+    <div class="footer-bottom">
+      <p>&copy; 2022 WanderWise. All rights reserved. | Terms & Conditions | Privacy Policy</p>
+    </div>
+  </div>
+</footer>
+
+  
+
+  
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    // Get all elements
+    const modal = document.getElementById("modalContainer");
+    const btn = document.getElementById("openModal");
+    const closeBtn = document.getElementById("closeModal");
+    const loggedOutView = document.getElementById("logged-out-view");
+    const loggedInView = document.getElementById("logged-in-view");
+    const loginSubmitBtn = document.querySelector(".login-submit");
+  
+    // CHECK LOGIN STATUS ON PAGE LOAD (FIRST THING)
+    function checkLoginStatus() {
+      if (localStorage.getItem("isLoggedIn") === "true") {
+        loggedOutView.classList.add("hidden");
+        loggedInView.classList.remove("hidden");
+      } else {
+        loggedOutView.classList.remove("hidden");
+        loggedInView.classList.add("hidden");
+      }
+    }
+  
+    // Run on page load
+    checkLoginStatus();
+  
+    // Modal controls
+    btn.onclick = function() { modal.style.display = "flex"; }
+    closeBtn.onclick = function() { modal.style.display = "none"; }
+    
+    window.onclick = function(event) {
+      if (event.target == modal) modal.style.display = "none";
+    }
+  
+    // Login button
+    loginSubmitBtn.addEventListener("click", function() {
+      modal.style.display = "none";
+      loggedOutView.classList.add("hidden");
+      loggedInView.classList.remove("hidden");
+      localStorage.setItem("isLoggedIn", "true");
+    });
+  });
+  //dropdown of account
+  function toggleMenu() {
+    document.getElementById('navMenu').classList.toggle('show');
+}
+function toggleDropdown() {
+    document.getElementById("myDropdown").classList.toggle("show");
+  }
+
+  // Close the dropdown if the user clicks anywhere outside of it
+  window.onclick = function(event) {
+    if (!event.target.matches('.profile-pic')) {
+      var dropdowns = document.getElementsByClassName("dropdown-menu");
+      for (var i = 0; i < dropdowns.length; i++) {
+        var openDropdown = dropdowns[i];
+        if (openDropdown.classList.contains('show')) {
+          openDropdown.classList.remove('show');
+        }
+      }
+    }
+  }
+  </script>
+  
+</body>
+</html>

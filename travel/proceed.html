@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wanderwise</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+<style>
+    /* Container Layout */
+.checkout-section {
+    display: flex;
+    align-items: flex-start;
+    gap: 80px;
+    padding: 40px;
+    font-family: Arial, sans-serif;
+    color: #fff;
+  }
+  
+  /* Red Card Styling */
+  .order-summary-card {
+    background-color: #ff2200; /* Vibrant red from image */
+    width: 320px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+  }
+  
+  .card-header {
+    padding: 20px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  
+  .card-body {
+    padding: 20px;
+  }
+  
+  .summary-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+  }
+  
+  .mt-20 {
+    margin-top: 20px;
+  }
+  
+  /* Footer Section */
+  .card-footer {
+    background-color: rgba(0, 0, 0, 0.05);
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+  }
+  
+  .total-label {
+    font-weight: bold;
+  }
+  
+  .class-label {
+    font-size: 0.85rem;
+    font-weight: bold;
+  }
+  
+  .total-amount {
+    font-weight: bold;
+  }
+  
+  .payment-container {
+    display: inline-block;
+    margin-top: 10px;
+  }
+  
+  .payment-selection-btn {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    font-family: Arial, sans-serif;
+    font-size: 1.1rem;
+    font-weight: bold;
+    color: #000;
+    transition: opacity 0.2s ease;
+  }
+  
+  /* Hover effect */
+  .payment-selection-btn:hover {
+    opacity: 0.7;
+  }
+  
+  /* The arrow symbol from your image */
+  .arrow {
+    display: inline-block;
+    margin-left: 10px;
+    width: 8px;
+    height: 8px;
+    border-right: 2px solid #000;
+    border-bottom: 2px solid #000;
+    transform: rotate(45deg);
+    margin-bottom: 4px; /* Aligns it vertically with the text */
+  }
+  
+  /* Optional: Active state for when the button is clicked */
+  .payment-selection-btn:active {
+    transform: translateY(1px);
+  }
+</style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="header-container">
+            <div class="logo">
+                <img src="images/fe1f9b66-9b44-4ab0-94b5-0d2bf5148224-removebg-preview 1.png" alt="Logo">
+                <span>Wanderwise</span>
+            </div>
+
+            <div class="search-box">
+                <input type="text" placeholder="Search Destinations">
+                <button class="search-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+            </div>
+
+            <div class="user-actions">
+                <div class="profile-container">
+                    <img src="images/Photo by Joey Nicotra.png" class="profile-pic" alt="User" onclick="toggleDropdown()">
+                  
+                    <div id="myDropdown" class="dropdown-menu">
+                      <div class="dropdown-header">
+                        <h3>My Accounts</h3>
+                      </div>
+                      <ul class="dropdown-list">
+                        <li><a href="account.html">Personal Information <span>➔</span></a></li>
+                        <li><a href="bookings.html">My Booking <span>➔</span></a></li>
+                        <li><a href="password.html">Password Manager <span>➔</span></a></li>
+                        <li><a href="logout.html">Logout <span>➔</span></a></li>
+                      </ul>
+                    </div>
+                  </div>
+                  <a href="heart.html">
+                    <i class="fa-regular fa-heart" style="cursor: pointer; font-size: 1.5em; color: #e74c3c;"></i>
+                  </a>
+                  
+                  <a href="addtocart.html">
+                    <i class="fa-solid fa-cart-shopping" style="cursor: pointer; font-size: 1.5em; color: #28a745;"></i>
+                  </a>
+                  
+                <i class="fa-regular fa-bell"></i>
+            </div>
+            
+            <div class="mobile-toggle" onclick="toggleMenu()">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </div>
+
+        <nav class="nav-menu" id="navMenu">
+            <a href="index.html">Home</a>
+            <a href="destination.html" class="active">Destinations</a>
+            <a href="categories.html">Categories</a>
+            <a href="packages.html">Packages</a>
+            <a href="blogs.html">Blogs</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+<div class="checkout-section">
+    <div class="order-summary-card">
+      <div class="card-header">
+        Order Summary
+      </div>
+      
+      <div class="card-body">
+        <div class="summary-row">
+          <span>Booking package</span>
+          <span>1</span>
+        </div>
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <span>Rs.25000</span>
+        </div>
+        
+        <div class="summary-row mt-20">
+          <span>Taxes</span>
+          <span>Rs.00.0</span>
+        </div>
+        <div class="summary-row">
+          <span>Coupen Discount</span>
+          <span>Rs.5000</span>
+        </div>
+      </div>
+  
+      <div class="card-footer">
+        <span class="total-label">Total</span>
+        <span class="class-label">Business Class</span>
+        <span class="total-amount">Rs.20000</span>
+      </div>
+    </div>
+  
+    <div class="payment-container">
+        <button type="button" class="payment-selection-btn" onclick="window.location.href='index.html'">
+          Payment Selection 
+          <span class="arrow"></span>
+        </button>
+      </div>
+  </div>
+  <!-- Footer -->
+<footer class="footer">
+    <div class="footer-container">
+      <div class="footer-content">
+        <!-- Logo & About -->
+        <div class="footer-section">
+          <div class="footer-logo">
+            <img src="images/fe1f9b66-9b44-4ab0-94b5-0d2bf5148224-removebg-preview 1.png" alt="WanderWise" class="logo-img">
+           
+          </div>
+          <p>WanderWise</p>
+        </div>
+        
+        <!-- Quick Links -->
+        <div class="footer-section">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Packages</a></li>
+            <li><a href="#">Beach</a></li>
+            <li><a href="#">City Tours</a></li>
+          </ul>
+        </div>
+        
+        <!-- Success Works -->
+        <div class="footer-section">
+          <h4>Success Works</h4>
+          <ul>
+            <li><a href="#">Vacations</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Family Tours</a></li>
+          </ul>
+        </div>
+        
+        <!-- Contact -->
+        <div class="footer-section contact-section">
+          <h4>Contact Us</h4>
+          <p>+91 768 678 9012</p>
+          <p>Chennai, Tamil Nadu</p>
+  
+  
+  </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p>&copy; 2022 WanderWise. All rights reserved. | Terms & Conditions | Privacy Policy</p>
+      </div>
+    </div>
+  </footer>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById('navMenu').classList.toggle('show');
+        }
+        function toggleDropdown() {
+            document.getElementById("myDropdown").classList.toggle("show");
+          }
+        
+          // Close the dropdown if the user clicks anywhere outside of it
+          window.onclick = function(event) {
+            if (!event.target.matches('.profile-pic')) {
+              var dropdowns = document.getElementsByClassName("dropdown-menu");
+              for (var i = 0; i < dropdowns.length; i++) {
+                var openDropdown = dropdowns[i];
+                if (openDropdown.classList.contains('show')) {
+                  openDropdown.classList.remove('show');
+                }
+              }
+            }
+          }
+    </script>
+</body>
+</html>

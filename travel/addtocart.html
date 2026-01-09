@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wanderwise</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f7f6;
+        display: flex;
+        justify-content: center;
+        padding: 50px;
+    }
+    
+    .checkout-container {
+        display: flex;
+        gap: 30px;
+        align-items: flex-start;
+        max-width: 1100px;
+    }
+    
+    /* Table Styles */
+    .cart-section { flex: 2; }
+    
+    .cart-table {
+        width: 100%;
+        border-collapse: collapse;
+        background: white;
+        border-radius: 10px 10px 0 0;
+        overflow: hidden;
+    }
+    
+    .cart-table thead {
+        background-color: #f22c00;
+        color: white;
+    }
+    
+    .cart-table th, .cart-table td {
+        padding: 20px;
+        text-align: center;
+    }
+    
+    .dest-img {
+        width: 100px;
+        height: 80px;
+        border-radius: 10px;
+        object-fit: cover;
+    }
+    
+    /* Quantity Picker */
+    .quantity-picker {
+        display: inline-flex;
+        border: 1.5px solid #333;
+        border-radius: 20px;
+        padding: 2px 10px;
+        background: white;
+    }
+    
+    .quantity-picker button {
+        border: none;
+        background: none;
+        font-size: 20px;
+        cursor: pointer;
+        padding: 0 10px;
+    }
+    
+    .quantity-picker input {
+        width: 30px;
+        text-align: center;
+        border: none;
+        font-size: 16px;
+        outline: none;
+    }
+    
+    /* Coupon Area */
+    .coupon-section {
+        margin-top: 30px;
+        display: flex;
+        gap: 15px;
+    }
+    
+    .coupon-input {
+        border: 1px solid #ccc;
+        padding: 12px 25px;
+        border-radius: 25px;
+        width: 150px;
+    }
+    
+    .apply-btn {
+        background-color: #f22c00;
+        color: white;
+        border: none;
+        padding: 12px 30px;
+        border-radius: 25px;
+        cursor: pointer;
+    }
+    
+    /* Summary Card */
+    .summary-card {
+        flex: 1;
+        background-color: #f22c00;
+        color: white;
+        border-radius: 10px;
+        padding-bottom: 20px;
+        box-shadow: 5px 5px 15px rgba(0,0,0,0.1);
+    }
+    
+    .summary-header {
+        font-size: 20px;
+        padding: 20px;
+        border-bottom: 1px solid rgba(255,255,255,0.2);
+    }
+    
+    .summary-body { padding: 20px; }
+    
+    .summary-row {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 12px;
+        font-size: 15px;
+    }
+    
+    .total-row {
+        font-size: 18px;
+        font-weight: bold;
+        margin-top: 15px;
+    }
+    
+    .checkout-btn {
+        width: 100%;
+        background: white;
+        color: black;
+        border: none;
+        padding: 12px;
+        border-radius: 8px;
+        margin-top: 20px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+    
+    hr { border: 0.5px solid rgba(255,255,255,0.2); }
+</style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="header-container">
+            <div class="logo">
+                <img src="images/fe1f9b66-9b44-4ab0-94b5-0d2bf5148224-removebg-preview 1.png" alt="Logo">
+                <span>Wanderwise</span>
+            </div>
+
+            <div class="search-box">
+                <input type="text" placeholder="Search Destinations">
+                <button class="search-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+            </div>
+
+            <div class="user-actions">
+                <div class="profile-container">
+                    <img src="images/Photo by Joey Nicotra.png" class="profile-pic" alt="User" onclick="toggleDropdown()">
+                  
+                    <div id="myDropdown" class="dropdown-menu">
+                      <div class="dropdown-header">
+                        <h3>My Accounts</h3>
+                      </div>
+                      <ul class="dropdown-list">
+                        <li><a href="account.html">Personal Information <span>➔</span></a></li>
+                        <li><a href="bookings.html">My Booking <span>➔</span></a></li>
+                        <li><a href="password.html">Password Manager <span>➔</span></a></li>
+                        <li><a href="logout.html">Logout <span>➔</span></a></li>
+                      </ul>
+                    </div>
+                  </div>
+                  <a href="heart.html">
+                    <i class="fa-regular fa-heart" style="cursor: pointer; font-size: 1.5em; color: #e74c3c;"></i>
+                  </a>
+                  
+                  <a href="addtocart.html">
+                    <i class="fa-solid fa-cart-shopping" style="cursor: pointer; font-size: 1.5em; color: #28a745;"></i>
+                  </a>
+                  
+                <i class="fa-regular fa-bell"></i>
+            </div>
+            
+            <div class="mobile-toggle" onclick="toggleMenu()">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </div>
+
+        <nav class="nav-menu" id="navMenu">
+            <a href="index.html">Home</a>
+            <a href="destination.html" class="active">Destinations</a>
+            <a href="categories.html">Categories</a>
+            <a href="packages.html">Packages</a>
+            <a href="blogs.html">Blogs</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+<div class="checkout-container">
+    <div class="cart-section">
+        <table class="cart-table">
+            <thead>
+                <tr>
+                    <th>Destination</th>
+                    <th>Name</th>
+                    <th>Quantity Package</th>
+                    <th>Subtotal</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>
+                        <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=150&q=80" alt="Bali" class="dest-img">
+                    </td>
+                    <td class="dest-name">Bali Vacation trip</td>
+                    <td>
+                        <div class="quantity-picker">
+                            <button>-</button>
+                            <input type="text" value="1" readonly>
+                            <button>+</button>
+                        </div>
+                    </td>
+                    <td class="subtotal-val">Rs.25000</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="coupon-section">
+            <input type="text" placeholder="Coupencode" class="coupon-input">
+            <button class="apply-btn">Apply coupen</button>
+        </div>
+    </div>
+
+    <div class="summary-card">
+        <div class="summary-header">Order Summary</div>
+        <div class="summary-body">
+            <div class="summary-row"><span>Booking package</span> <span>1</span></div>
+            <div class="summary-row"><span>Subtotal</span> <span>Rs.25000</span></div>
+            <div class="summary-row"><span>Business Class</span> <span></span></div>
+            <div class="summary-row"><span>Taxes</span> <span>Rs.00.0</span></div>
+            <div class="summary-row"><span>Coupen Discount</span> <span>Rs.5000</span></div>
+            <hr>
+            <div class="summary-row total-row"><span>Total</span> <span>Rs.20000</span></div>
+            <button class="checkout-btn" onclick="window.location.href='proceed.html'">Proceed to checkout</button>
+        </div>
+    </div>
+</div>
+<!-- Footer -->
+<footer class="footer">
+    <div class="footer-container">
+      <div class="footer-content">
+        <!-- Logo & About -->
+        <div class="footer-section">
+          <div class="footer-logo">
+            <img src="images/fe1f9b66-9b44-4ab0-94b5-0d2bf5148224-removebg-preview 1.png" alt="WanderWise" class="logo-img">
+           
+          </div>
+          <p>WanderWise</p>
+        </div>
+        
+        <!-- Quick Links -->
+        <div class="footer-section">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Packages</a></li>
+            <li><a href="#">Beach</a></li>
+            <li><a href="#">City Tours</a></li>
+          </ul>
+        </div>
+        
+        <!-- Success Works -->
+        <div class="footer-section">
+          <h4>Success Works</h4>
+          <ul>
+            <li><a href="#">Vacations</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Family Tours</a></li>
+          </ul>
+        </div>
+        
+        <!-- Contact -->
+        <div class="footer-section contact-section">
+          <h4>Contact Us</h4>
+          <p>+91 768 678 9012</p>
+          <p>Chennai, Tamil Nadu</p>
+  
+  
+  </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p>&copy; 2022 WanderWise. All rights reserved. | Terms & Conditions | Privacy Policy</p>
+      </div>
+    </div>
+  </footer>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById('navMenu').classList.toggle('show');
+        }
+        function toggleDropdown() {
+            document.getElementById("myDropdown").classList.toggle("show");
+          }
+        
+          // Close the dropdown if the user clicks anywhere outside of it
+          window.onclick = function(event) {
+            if (!event.target.matches('.profile-pic')) {
+              var dropdowns = document.getElementsByClassName("dropdown-menu");
+              for (var i = 0; i < dropdowns.length; i++) {
+                var openDropdown = dropdowns[i];
+                if (openDropdown.classList.contains('show')) {
+                  openDropdown.classList.remove('show');
+                }
+              }
+            }
+          }
+    </script>
+</body>
+</html>

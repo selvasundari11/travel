@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wanderwise</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+<style>
+    .blog-section {
+      max-width: 1000px;
+      margin: 40px auto;
+      padding: 0 20px;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f8f9fa; /* Matches the light background in image */
+    }
+  
+    .blog-card {
+      display: flex;
+      gap: 30px;
+      margin-bottom: 50px;
+      align-items: flex-start;
+    }
+  
+    .blog-image {
+      flex: 0 0 40%; /* Image takes up 40% of the width */
+    }
+  
+    .blog-image img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+      border-radius: 4px;
+    }
+  
+    .blog-content {
+      flex: 1;
+    }
+  
+    .blog-title {
+      margin: 0 0 10px 0;
+      font-size: 1.4rem;
+      color: #1a1a1a;
+      line-height: 1.3;
+    }
+  
+    .blog-meta {
+      font-size: 0.9rem;
+      color: #555;
+      margin-bottom: 15px;
+      font-weight: 500;
+    }
+  
+    .blog-description {
+      font-size: 1rem;
+      line-height: 1.6;
+      color: #333;
+      margin: 0;
+    }
+  
+    /* Responsive Breakpoint for Tablets and Mobile */
+    @media (max-width: 768px) {
+      .blog-card {
+        flex-direction: column; /* Stacks image on top of text */
+        gap: 15px;
+        margin-bottom: 40px;
+      }
+  
+      .blog-image {
+        flex: 0 0 100%;
+      }
+  
+      .blog-title {
+        font-size: 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="header-container">
+            <div class="logo">
+                <img src="images/fe1f9b66-9b44-4ab0-94b5-0d2bf5148224-removebg-preview 1.png" alt="Logo">
+                <span>Wanderwise</span>
+            </div>
+
+            <div class="search-box">
+                <input type="text" placeholder="Search Destinations">
+                <button class="search-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+            </div>
+
+            <div class="user-actions">
+                <div class="profile-container">
+                    <img src="images/Photo by Joey Nicotra.png" class="profile-pic" alt="User" onclick="toggleDropdown()">
+                  
+                    <div id="myDropdown" class="dropdown-menu">
+                      <div class="dropdown-header">
+                        <h3>My Accounts</h3>
+                      </div>
+                      <ul class="dropdown-list">
+                        <li><a href="account.html">Personal Information <span>➔</span></a></li>
+                        <li><a href="bookings.html">My Booking <span>➔</span></a></li>
+                        <li><a href="password.html">Password Manager <span>➔</span></a></li>
+                        <li><a href="logout.html">Logout <span>➔</span></a></li>
+                      </ul>
+                    </div>
+                  </div>
+                  <a href="heart.html">
+                    <i class="fa-regular fa-heart" style="cursor: pointer; font-size: 1.5em; color: #e74c3c;"></i>
+                  </a>
+                  
+                  <a href="addtocart.html">
+                    <i class="fa-solid fa-cart-shopping" style="cursor: pointer; font-size: 1.5em; color: #28a745;"></i>
+                  </a>
+                  
+                <i class="fa-regular fa-bell"></i>
+            </div>
+            
+            <div class="mobile-toggle" onclick="toggleMenu()">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </div>
+
+        <nav class="nav-menu" id="navMenu">
+            <a href="index.html">Home</a>
+            <a href="destination.html" class="active">Destinations</a>
+            <a href="categories.html">Categories</a>
+            <a href="packages.html">Packages</a>
+            <a href="blogs.html">Blogs</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+  <section class="blog-section">
+    <article class="blog-card">
+      <div class="blog-image">
+        <img src="images/unsplash_ZmiSMijwhvo.png" alt="Himalayas">
+      </div>
+      <div class="blog-content">
+        <h2 class="blog-title">Chasing Thrills: My Adventure Escape in the Himalayas</h2>
+        <p class="blog-meta">By Sofia Mendes | August 3, 2025</p>
+        <p class="blog-description">
+          There's something transformative about leaving comfort behind and venturing into the unknown. My recent journey to the Himalayas was nothing short of life-changing — a raw, adrenaline-filled adventure that pushed me beyond my limits and rewarded me with breathtaking beauty.
+        </p>
+      </div>
+    </article>
+  
+    <article class="blog-card">
+      <div class="blog-image">
+        <img src="images/unsplash_QSBDk7gW5p0.png" alt="Bali Beach">
+      </div>
+      <div class="blog-content">
+        <h2 class="blog-title">Our Magical Family Getaway to Bali</h2>
+        <p class="blog-meta">By Priya Sharma | August 3, 2025</p>
+        <p class="blog-description">
+          Planning a trip that keeps both kids and parents happy can be tricky — but our recent family holiday in Bali was the perfect balance of fun, culture, and relaxation. From scenic beaches to interactive adventures, every moment felt like a treasured memory in the making.
+        </p>
+      </div>
+    </article>
+  
+    <article class="blog-card">
+      <div class="blog-image">
+        <img src="images/unsplash_kmihWgpbDEg.png" alt="New Zealand Palms">
+      </div>
+      <div class="blog-content">
+        <h2 class="blog-title">Into the Wild: My Adventure-Packed Journey Through New Zealand</h2>
+        <p class="blog-meta">By Alex Carter | August 3, 2025</p>
+        <p class="blog-description">
+          If adventure has a name, it's New Zealand. From towering peaks to untamed rivers, this country isn't just a destination — it's a giant playground for thrill-seekers. What began as a short getaway quickly turned into the most exhilarating week of my life.
+        </p>
+      </div>
+    </article>
+  
+    <article class="blog-card">
+      <div class="blog-image">
+        <img src="images/unsplash_PgEs_1GdsjI.png" alt="Paris Romance">
+      </div>
+      <div class="blog-content">
+        <h2 class="blog-title">Sunsets & Strolls: Our Romantic Escape to Paris</h2>
+        <p class="blog-meta">By Aanya & Rahul | August 3, 2025</p>
+        <p class="blog-description">
+          We've always dreamed of Paris — a city synonymous with love. This year, we made that dream a reality. From moonlit walks along the Seine to rooftop dinners under twinkling lights, our Paris getaway gave us more than memories — it deepened our bond.
+        </p>
+      </div>
+    </article>
+  </section>
+  <!-- Footer -->
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-content">
+      <!-- Logo & About -->
+      <div class="footer-section">
+        <div class="footer-logo">
+          <img src="images/fe1f9b66-9b44-4ab0-94b5-0d2bf5148224-removebg-preview 1.png" alt="WanderWise" class="logo-img">
+         
+        </div>
+        <p>WanderWise</p>
+      </div>
+      
+      <!-- Quick Links -->
+      <div class="footer-section">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Packages</a></li>
+          <li><a href="#">Beach</a></li>
+          <li><a href="#">City Tours</a></li>
+        </ul>
+      </div>
+      
+      <!-- Success Works -->
+      <div class="footer-section">
+        <h4>Success Works</h4>
+        <ul>
+          <li><a href="#">Vacations</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Family Tours</a></li>
+        </ul>
+      </div>
+      
+      <!-- Contact -->
+      <div class="footer-section contact-section">
+        <h4>Contact Us</h4>
+        <p>+91 768 678 9012</p>
+        <p>Chennai, Tamil Nadu</p>
+
+
+</div>
+    </div>
+    
+    <div class="footer-bottom">
+      <p>&copy; 2022 WanderWise. All rights reserved. | Terms & Conditions | Privacy Policy</p>
+    </div>
+  </div>
+</footer>
+
+  <script>
+      function toggleMenu() {
+          document.getElementById('navMenu').classList.toggle('show');
+      }
+      function toggleDropdown() {
+          document.getElementById("myDropdown").classList.toggle("show");
+        }
+      
+        // Close the dropdown if the user clicks anywhere outside of it
+        window.onclick = function(event) {
+          if (!event.target.matches('.profile-pic')) {
+            var dropdowns = document.getElementsByClassName("dropdown-menu");
+            for (var i = 0; i < dropdowns.length; i++) {
+              var openDropdown = dropdowns[i];
+              if (openDropdown.classList.contains('show')) {
+                openDropdown.classList.remove('show');
+              }
+            }
+          }
+        }
+  </script>
+</body>
+</html>

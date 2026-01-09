@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wanderwise</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="header-container">
+            <div class="logo">
+                <img src="images/fe1f9b66-9b44-4ab0-94b5-0d2bf5148224-removebg-preview 1.png" alt="Logo">
+                <span>Wanderwise</span>
+            </div>
+
+            <div class="search-box">
+                <input type="text" placeholder="Search Destinations">
+                <button class="search-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+            </div>
+
+            <div class="user-actions">
+                <div class="profile-container">
+                    <img src="images/Photo by Joey Nicotra.png" class="profile-pic" alt="User" onclick="toggleDropdown()">
+                  
+                    <div id="myDropdown" class="dropdown-menu">
+                      <div class="dropdown-header">
+                        <h3>My Accounts</h3>
+                      </div>
+                      <ul class="dropdown-list">
+                        <li><a href="account.html">Personal Information <span>➔</span></a></li>
+                        <li><a href="bookings.html">My Booking <span>➔</span></a></li>
+                        <li><a href="password.html">Password Manager <span>➔</span></a></li>
+                        <li><a href="logout.html">Logout <span>➔</span></a></li>
+                      </ul>
+                    </div>
+                  </div>
+                  <a href="heart.html">
+                    <i class="fa-regular fa-heart" style="cursor: pointer; font-size: 1.5em; color: #e74c3c;"></i>
+                  </a>
+                  
+                  <a href="addtocart.html">
+                    <i class="fa-solid fa-cart-shopping" style="cursor: pointer; font-size: 1.5em; color: #28a745;"></i>
+                  </a>
+                  
+                <i class="fa-regular fa-bell"></i>
+            </div>
+            
+            <div class="mobile-toggle" onclick="toggleMenu()">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </div>
+
+        <nav class="nav-menu" id="navMenu">
+            <a href="index.html">Home</a>
+            <a href="destination.html" class="active">Destinations</a>
+            <a href="categories.html">Categories</a>
+            <a href="packages.html">Packages</a>
+            <a href="blogs.html">Blogs</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <img src="images/unsplash_jpfLtHmQFek.png" 
+             alt="Beach Background" 
+             class="hero-img">
+    
+        <div class="hero-content">
+            <h1>Destination your way <br> <span>in the world</span></h1>
+        </div>
+    </section>
+    <section class="destinations-section">
+        <div class="container">
+            <div class="destinations-grid">
+                
+                <div class="destination-card">
+                    <div class="card-image"><img src="images/ChatGPT Image Aug 1, 2025, 10_44_57 AM 31.png" alt="Paris"></div>
+                    <div class="card-content">
+                        <h3>Paris</h3>
+                        <p>Wander through cobbled streets, marvel at world-renowned landmarks like the Eiffel Tower and Notre-Dame, or sip espresso at a charming Parisian café.</p>
+                        <div class="card-footer"><button class="read-more">Read more</button><a href="#" class="view-details">View Details</a></div>
+                    </div>
+                </div>
+    
+                <div class="destination-card">
+                    <div class="card-image"><img src="images/ChatGPT Image Aug 1, 2025, 10_59_40 AM 13.png" alt="Bali"></div>
+                    <div class="card-content">
+                        <h3>Bali</h3>
+                        <p>Wander through cobbled streets, marvel at world-renowned landmarks like the Eiffel Tower and Notre-Dame, or sip espresso at a charming Parisian café.</p>
+                        <div class="card-footer"><button class="read-more">Read more</button><a href="#" class="view-details">View Details</a></div>
+                    </div>
+                </div>
+    
+                <div class="destination-card">
+                    <div class="card-image"><img src="images/ChatGPT Image Aug 1, 2025, 10_44_57 AM 32.png" alt="Cape Town"></div>
+                    <div class="card-content">
+                        <h3>Cape Town</h3>
+                        <p>Wander through cobbled streets, marvel at world-renowned landmarks like the Eiffel Tower and Notre-Dame, or sip espresso at a charming Parisian café.</p>
+                        <div class="card-footer"><button class="read-more">Read more</button><a href="#" class="view-details">View Details</a></div>
+                    </div>
+                </div>
+    
+                <div class="destination-card">
+                    <div class="card-image"><img src="images/ChatGPT Image Aug 1, 2025, 10_44_57 AM 33.png" alt="Rome"></div>
+                    <div class="card-content">
+                        <h3>Rome</h3>
+                        <p>Wander through cobbled streets, marvel at world-renowned landmarks like the Eiffel Tower and Notre-Dame, or sip espresso at a charming Parisian café.</p>
+                        <div class="card-footer"><button class="read-more">Read more</button><a href="#" class="view-details">View Details</a></div>
+                    </div>
+                </div>
+    
+                <div class="destination-card">
+                    <div class="card-image"><img src="images/ChatGPT Image Aug 1, 2025, 10_44_57 AM 22.png" alt="California"></div>
+                    <div class="card-content">
+                        <h3>California</h3>
+                        <p>Wander through cobbled streets, marvel at world-renowned landmarks like the Eiffel Tower and Notre-Dame, or sip espresso at a charming Parisian café.</p>
+                        <div class="card-footer"><button class="read-more">Read more</button><a href="#" class="view-details">View Details</a></div>
+                    </div>
+                </div>
+    
+                <div class="destination-card">
+                    <div class="card-image"><img src="images/ChatGPT Image Aug 1, 2025, 10_44_57 AM 36.png" alt="Indonesia"></div>
+                    <div class="card-content">
+                        <h3>Indonesia</h3>
+                        <p>Wander through cobbled streets, marvel at world-renowned landmarks like the Eiffel Tower and Notre-Dame, or sip espresso at a charming Parisian café.</p>
+                        <div class="card-footer"><button class="read-more">Read more</button><a href="#" class="view-details">View Details</a></div>
+                    </div>
+                </div>
+    
+                <div class="destination-card">
+                    <div class="card-image"><img src="images/ChatGPT Image Aug 1, 2025, 10_44_57 AM 13.png" alt="Switzerland"></div>
+                    <div class="card-content">
+                        <h3>Switzerland</h3>
+                        <p>Wander through cobbled streets, marvel at world-renowned landmarks like the Eiffel Tower and Notre-Dame, or sip espresso at a charming Parisian café.</p>
+                        <div class="card-footer"><button class="read-more">Read more</button><a href="#" class="view-details">View Details</a></div>
+                    </div>
+                </div>
+    
+                <div class="destination-card">
+                    <div class="card-image"><img src="images/ChatGPT Image Aug 1, 2025, 10_44_57 AM 14.png" alt="Maldives"></div>
+                    <div class="card-content">
+                        <h3>Maldives</h3>
+                        <p>Wander through cobbled streets, marvel at world-renowned landmarks like the Eiffel Tower and Notre-Dame, or sip espresso at a charming Parisian café.</p>
+                        <div class="card-footer"><button class="read-more">Read more</button><a href="#" class="view-details">View Details</a></div>
+                    </div>
+                </div>
+    
+                <div class="destination-card">
+                    <div class="card-image"><img src="images/ChatGPT Image Aug 1, 2025, 10_44_57 AM 15.png" alt="Mongolia"></div>
+                    <div class="card-content">
+                        <h3>Mongolia</h3>
+                        <p>Wander through cobbled streets, marvel at world-renowned landmarks like the Eiffel Tower and Notre-Dame, or sip espresso at a charming Parisian café.</p>
+                        <div class="card-footer"><button class="read-more">Read more</button><a href="#" class="view-details">View Details</a></div>
+                    </div>
+                </div>
+    
+                <div class="destination-card">
+                    <div class="card-image"><img src="images/ChatGPT Image Aug 1, 2025, 10_44_57 AM 16.png" alt="Meghalaya"></div>
+                    <div class="card-content">
+                        <h3>Meghalaya</h3>
+                        <p>Wander through cobbled streets, marvel at world-renowned landmarks like the Eiffel Tower and Notre-Dame, or sip espresso at a charming Parisian café.</p>
+                        <div class="card-footer"><button class="read-more">Read more</button><a href="#" class="view-details">View Details</a></div>
+                    </div>
+                </div>
+    
+                <div class="destination-card">
+                    <div class="card-image"><img src="images/ChatGPT Image Aug 1, 2025, 10_44_57 AM 17.png" alt="Tokyo"></div>
+                    <div class="card-content">
+                        <h3>Tokyo</h3>
+                        <p>Wander through cobbled streets, marvel at world-renowned landmarks like the Eiffel Tower and Notre-Dame, or sip espresso at a charming Parisian café.</p>
+                        <div class="card-footer"><button class="read-more">Read more</button><a href="#" class="view-details">View Details</a></div>
+                    </div>
+                </div>
+    
+                <div class="destination-card">
+                    <div class="card-image"><img src="images/ChatGPT Image Aug 1, 2025, 10_44_57 AM 18.png" alt="Dubai"></div>
+                    <div class="card-content">
+                        <h3>Dubai</h3>
+                        <p>Wander through cobbled streets, marvel at world-renowned landmarks like the Eiffel Tower and Notre-Dame, or sip espresso at a charming Parisian café.</p>
+                        <div class="card-footer"><button class="read-more">Read more</button><a href="#" class="view-details">View Details</a></div>
+                    </div>
+                </div>
+    
+            </div>
+        </div>
+    </section>
+    <!-- Footer -->
+<footer class="footer">
+    <div class="footer-container">
+      <div class="footer-content">
+        <!-- Logo & About -->
+        <div class="footer-section">
+          <div class="footer-logo">
+            <img src="images/fe1f9b66-9b44-4ab0-94b5-0d2bf5148224-removebg-preview 1.png" alt="WanderWise" class="logo-img">
+           
+          </div>
+          <p>WanderWise</p>
+        </div>
+        
+        <!-- Quick Links -->
+        <div class="footer-section">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Packages</a></li>
+            <li><a href="#">Beach</a></li>
+            <li><a href="#">City Tours</a></li>
+          </ul>
+        </div>
+        
+        <!-- Success Works -->
+        <div class="footer-section">
+          <h4>Success Works</h4>
+          <ul>
+            <li><a href="#">Vacations</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Family Tours</a></li>
+          </ul>
+        </div>
+        
+        <!-- Contact -->
+        <div class="footer-section contact-section">
+          <h4>Contact Us</h4>
+          <p>+91 768 678 9012</p>
+          <p>Chennai, Tamil Nadu</p>
+  
+  
+  </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p>&copy; 2022 WanderWise. All rights reserved. | Terms & Conditions | Privacy Policy</p>
+      </div>
+    </div>
+  </footer>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById('navMenu').classList.toggle('show');
+        }
+        function toggleDropdown() {
+            document.getElementById("myDropdown").classList.toggle("show");
+          }
+        
+          // Close the dropdown if the user clicks anywhere outside of it
+          window.onclick = function(event) {
+            if (!event.target.matches('.profile-pic')) {
+              var dropdowns = document.getElementsByClassName("dropdown-menu");
+              for (var i = 0; i < dropdowns.length; i++) {
+                var openDropdown = dropdowns[i];
+                if (openDropdown.classList.contains('show')) {
+                  openDropdown.classList.remove('show');
+                }
+              }
+            }
+          }
+    </script>
+</body>
+</html>

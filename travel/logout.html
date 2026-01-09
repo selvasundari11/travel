@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wanderwise</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+<style>
+    .account-container {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 40px 20px;
+        font-family: Arial, sans-serif;
+        background-color: #f8faff;
+      }
+      
+      .main-title {
+        text-align: center;
+        margin-bottom: 50px;
+        font-size: 24px;
+      }
+      
+      .account-layout {
+        display: flex;
+        gap: 60px;
+        align-items: flex-start;
+      }
+      
+      /* Sidebar */
+      .sidebar {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        min-width: 280px;
+      }
+      
+      .nav-item {
+        padding: 20px;
+        border: 1px solid #ccc;
+        border-radius: 12px;
+        background: #fff;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        transition: 0.3s ease;
+      }
+      
+      .nav-item.active {
+        background-color: #ff2200;
+        color: #fff;
+        border-color: #ff2200;
+      }
+      
+      /* Logout Content Area */
+      .logout-section {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding-top: 40px;
+        text-align: center;
+      }
+      
+      .logout-heading {
+        font-size: 28px;
+        margin-bottom: 30px;
+        color: #333;
+      }
+      
+      .logout-message {
+        font-size: 18px;
+        color: #666;
+        margin-bottom: 40px;
+      }
+      
+      /* Confirmation Button */
+      .confirm-logout-btn {
+        background-color: #ff2200;
+        color: #fff;
+        border: none;
+        padding: 18px 60px;
+        border-radius: 12px;
+        font-size: 18px;
+        font-weight: bold;
+        cursor: pointer;
+        box-shadow: 0 6px 12px rgba(255, 34, 0, 0.3);
+        transition: transform 0.2s ease, background-color 0.2s ease;
+      }
+      
+      .confirm-logout-btn:hover {
+        background-color: #e61e00;
+        transform: translateY(-2px);
+      }
+      
+      .confirm-logout-btn:active {
+        transform: translateY(0);
+      }
+</style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="header-container">
+            <div class="logo">
+                <img src="images/fe1f9b66-9b44-4ab0-94b5-0d2bf5148224-removebg-preview 1.png" alt="Logo">
+                <span>Wanderwise</span>
+            </div>
+
+            <div class="search-box">
+                <input type="text" placeholder="Search Destinations">
+                <button class="search-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+            </div>
+
+            <div class="user-actions">
+                <div class="profile-container">
+                    <img src="images/Photo by Joey Nicotra.png" class="profile-pic" alt="User" onclick="toggleDropdown()">
+                  
+                    <div id="myDropdown" class="dropdown-menu">
+                      <div class="dropdown-header">
+                        <h3>My Accounts</h3>
+                      </div>
+                      <ul class="dropdown-list">
+                        <li><a href="account.html">Personal Information <span>➔</span></a></li>
+                        <li><a href="bookings.html">My Booking <span>➔</span></a></li>
+                        <li><a href="password.html">Password Manager <span>➔</span></a></li>
+                        <li><a href="logout.html">Logout <span>➔</span></a></li>
+                      </ul>
+                    </div>
+                  </div>
+                  <a href="heart.html">
+                    <i class="fa-regular fa-heart" style="cursor: pointer; font-size: 1.5em; color: #e74c3c;"></i>
+                  </a>
+                  
+                  <a href="addtocart.html">
+                    <i class="fa-solid fa-cart-shopping" style="cursor: pointer; font-size: 1.5em; color: #28a745;"></i>
+                  </a>
+                  
+                <i class="fa-regular fa-bell"></i>
+            </div>
+            
+            <div class="mobile-toggle" onclick="toggleMenu()">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </div>
+
+        <nav class="nav-menu" id="navMenu">
+            <a href="index.html">Home</a>
+            <a href="destination.html" class="active">Destinations</a>
+            <a href="categories.html">Categories</a>
+            <a href="packages.html">Packages</a>
+            <a href="blogs.html">Blogs</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+<div class="account-container">
+    <h2 class="main-title">My Account</h2>
+    
+    <div class="account-layout">
+      <aside class="sidebar">
+        <button class="nav-item">Personal Information</button>
+        <button class="nav-item">My Booking</button>
+        <button class="nav-item">Password Manager</button>
+        <button class="nav-item active">Logout</button>
+      </aside>
+  
+      <main class="logout-section">
+        <h3 class="logout-heading">Log Out</h3>
+        <p class="logout-message">Are you sure, you want to log out?</p>
+        
+        <button class="confirm-logout-btn" onclick="window.location.href='account.html'">Yes, Logout</button>
+      </main>
+    </div>
+  </div>
+  <!-- Footer -->
+<footer class="footer">
+  <div class="footer-container">
+    <div class="footer-content">
+      <!-- Logo & About -->
+      <div class="footer-section">
+        <div class="footer-logo">
+          <img src="images/fe1f9b66-9b44-4ab0-94b5-0d2bf5148224-removebg-preview 1.png" alt="WanderWise" class="logo-img">
+         
+        </div>
+        <p>WanderWise</p>
+      </div>
+      
+      <!-- Quick Links -->
+      <div class="footer-section">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Packages</a></li>
+          <li><a href="#">Beach</a></li>
+          <li><a href="#">City Tours</a></li>
+        </ul>
+      </div>
+      
+      <!-- Success Works -->
+      <div class="footer-section">
+        <h4>Success Works</h4>
+        <ul>
+          <li><a href="#">Vacations</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Family Tours</a></li>
+        </ul>
+      </div>
+      
+      <!-- Contact -->
+      <div class="footer-section contact-section">
+        <h4>Contact Us</h4>
+        <p>+91 768 678 9012</p>
+        <p>Chennai, Tamil Nadu</p>
+
+
+</div>
+    </div>
+    
+    <div class="footer-bottom">
+      <p>&copy; 2022 WanderWise. All rights reserved. | Terms & Conditions | Privacy Policy</p>
+    </div>
+  </div>
+</footer>
+
+  <script>
+      function toggleMenu() {
+          document.getElementById('navMenu').classList.toggle('show');
+      }
+      function toggleDropdown() {
+          document.getElementById("myDropdown").classList.toggle("show");
+        }
+      
+        // Close the dropdown if the user clicks anywhere outside of it
+        window.onclick = function(event) {
+          if (!event.target.matches('.profile-pic')) {
+            var dropdowns = document.getElementsByClassName("dropdown-menu");
+            for (var i = 0; i < dropdowns.length; i++) {
+              var openDropdown = dropdowns[i];
+              if (openDropdown.classList.contains('show')) {
+                openDropdown.classList.remove('show');
+              }
+            }
+          }
+        }
+  </script>
+</body>
+</html>

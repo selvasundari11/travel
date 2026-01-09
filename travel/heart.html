@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wanderwise</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+<style>
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #f9f9f9;
+        padding: 40px;
+    }
+    
+    .wishlist-container {
+        max-width: 1000px;
+        margin: 0 auto;
+        text-align: center;
+    }
+    
+    h2 {
+        font-size: 24px;
+        margin-bottom: 30px;
+        color: #333;
+    }
+    
+    .wishlist-table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+        background: #fff;
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    }
+    
+    /* Header Styling */
+    .wishlist-table thead tr {
+        background-color: #ff2d00; /* Vibrant Red */
+        color: white;
+    }
+    
+    .wishlist-table th {
+        padding: 20px;
+        font-weight: 500;
+    }
+    
+    /* Body Styling */
+    .wishlist-table td {
+        padding: 20px;
+        vertical-align: middle;
+        border-bottom: 1px solid #eee;
+    }
+    
+    .product-img {
+        width: 100px;
+        height: 70px;
+        object-fit: cover;
+        border-radius: 8px;
+    }
+    
+    .product-name {
+        font-weight: bold;
+        font-size: 1.1em;
+    }
+    
+    /* Button Styling */
+    .add-booking-btn {
+        background-color: #ff2d00;
+        color: white;
+        border: none;
+        padding: 12px 25px;
+        border-radius: 25px;
+        cursor: pointer;
+        font-weight: bold;
+        transition: background 0.3s ease;
+    }
+    
+    .add-booking-btn:hover {
+        background-color: #d12600;
+    }
+</style>
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="header-container">
+            <div class="logo">
+                <img src="images/fe1f9b66-9b44-4ab0-94b5-0d2bf5148224-removebg-preview 1.png" alt="Logo">
+                <span>Wanderwise</span>
+            </div>
+
+            <div class="search-box">
+                <input type="text" placeholder="Search Destinations">
+                <button class="search-btn"><i class="fa-solid fa-magnifying-glass"></i></button>
+            </div>
+
+            <div class="user-actions">
+                <div class="profile-container">
+                    <img src="images/Photo by Joey Nicotra.png" class="profile-pic" alt="User" onclick="toggleDropdown()">
+                  
+                    <div id="myDropdown" class="dropdown-menu">
+                      <div class="dropdown-header">
+                        <h3>My Accounts</h3>
+                      </div>
+                      <ul class="dropdown-list">
+                        <li><a href="account.html">Personal Information <span>➔</span></a></li>
+                        <li><a href="bookings.html">My Booking <span>➔</span></a></li>
+                        <li><a href="password.html">Password Manager <span>➔</span></a></li>
+                        <li><a href="logout.html">Logout <span>➔</span></a></li>
+                      </ul>
+                    </div>
+                  </div>
+                  <a href="heart.html">
+                    <i class="fa-regular fa-heart" style="cursor: pointer; font-size: 1.5em; color: #e74c3c;"></i>
+                  </a>
+                  
+                  <a href="addtocart.html">
+                    <i class="fa-solid fa-cart-shopping" style="cursor: pointer; font-size: 1.5em; color: #28a745;"></i>
+                  </a>
+                  
+                <i class="fa-regular fa-bell"></i>
+            </div>
+            
+            <div class="mobile-toggle" onclick="toggleMenu()">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </div>
+
+        <nav class="nav-menu" id="navMenu">
+            <a href="index.html">Home</a>
+            <a href="destination.html" class="active">Destinations</a>
+            <a href="categories.html">Categories</a>
+            <a href="packages.html">Packages</a>
+            <a href="blogs.html">Blogs</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+<div class="wishlist-container">
+    <h2>Wishlist Section</h2>
+    <table class="wishlist-table">
+        <thead>
+            <tr>
+                <th>Product</th>
+                <th>Names</th>
+                <th>Price</th>
+                <th>Trip Date</th>
+                <th>Booking Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>
+                    <img src="images/ChatGPT Image Aug 1, 2025, 10_59_40 AM 12.png" alt="Bali" class="product-img">
+                </td>
+                <td class="product-name">Bali Vacation Trip</td>
+                <td class="price">Rs.25000</td>
+                <td class="date">22 July 2025</td>
+                <td>
+                    <button class="add-booking-btn" onclick="addBooking()">Add Booking</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="footer-container">
+      <div class="footer-content">
+        <!-- Logo & About -->
+        <div class="footer-section">
+          <div class="footer-logo">
+            <img src="images/fe1f9b66-9b44-4ab0-94b5-0d2bf5148224-removebg-preview 1.png" alt="WanderWise" class="logo-img">
+           
+          </div>
+          <p>WanderWise</p>
+        </div>
+        
+        <!-- Quick Links -->
+        <div class="footer-section">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#">About Us</a></li>
+            <li><a href="#">Packages</a></li>
+            <li><a href="#">Beach</a></li>
+            <li><a href="#">City Tours</a></li>
+          </ul>
+        </div>
+        
+        <!-- Success Works -->
+        <div class="footer-section">
+          <h4>Success Works</h4>
+          <ul>
+            <li><a href="#">Vacations</a></li>
+            <li><a href="#">Blog</a></li>
+            <li><a href="#">Family Tours</a></li>
+          </ul>
+        </div>
+        
+        <!-- Contact -->
+        <div class="footer-section contact-section">
+          <h4>Contact Us</h4>
+          <p>+91 768 678 9012</p>
+          <p>Chennai, Tamil Nadu</p>
+  
+  
+  </div>
+      </div>
+      
+      <div class="footer-bottom">
+        <p>&copy; 2022 WanderWise. All rights reserved. | Terms & Conditions | Privacy Policy</p>
+      </div>
+    </div>
+  </footer>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById('navMenu').classList.toggle('show');
+        }
+        function toggleDropdown() {
+            document.getElementById("myDropdown").classList.toggle("show");
+          }
+        
+          // Close the dropdown if the user clicks anywhere outside of it
+          window.onclick = function(event) {
+            if (!event.target.matches('.profile-pic')) {
+              var dropdowns = document.getElementsByClassName("dropdown-menu");
+              for (var i = 0; i < dropdowns.length; i++) {
+                var openDropdown = dropdowns[i];
+                if (openDropdown.classList.contains('show')) {
+                  openDropdown.classList.remove('show');
+                }
+              }
+            }
+          }
+    
+            function addBooking() {
+                alert("Trip added to your bookings successfully!");
+                // You could also redirect the user:
+                // window.location.href = "/checkout";
+            }
+       
+    </script>
+</body>
+</html>
